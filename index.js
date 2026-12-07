@@ -29,7 +29,11 @@ connectToMongoDB()
 
 
 
-
+// addpage sending backend 
+app.post('/add-book' , (req, res)=>{
+  console.log("api called!!!")
+  res.send({message:"api working..."})
+})
 
 
 
