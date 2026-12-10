@@ -1,10 +1,14 @@
 import express from 'express'
 import 'dotenv/config'
+import cors from "cors"
 
 
 const app = express()
 const port = 9999
 
+
+app.use(cors())
+app.use(express.json())
 
 // connect mongodb
 
@@ -31,7 +35,10 @@ connectToMongoDB()
 
 // addpage sending backend 
 app.post('/add-book' , (req, res)=>{
-  console.log("api called!!!")
+
+
+  const data=req.body
+  console.log(data)
   res.send({message:"api working..."})
 })
 
