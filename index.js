@@ -29,17 +29,22 @@ export async function connectToMongoDB() {
 
 
 
-connectToMongoDB()
+ const mongoClient = await connectToMongoDB()
+ const db= mongoClient.db("iqra")
+ const bookCollection=db.collection("bookData")
 
 
 
 // addpage sending backend 
-app.post('/add-book' , (req, res)=>{
+app.post('/add-book' , async (req, res)=>{
 
 
   const data=req.body
-  console.log(data)
-  res.send({message:"api working..."})
+  const result=await bookCollection.insertOne(data)
+
+
+  console.log(result)
+  res.send(result)
 })
 
 
