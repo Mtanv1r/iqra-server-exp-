@@ -47,6 +47,11 @@ app.post('/add-book' , async (req, res)=>{
   res.send(result)
 })
 
+// allbook data getting 
+app.get('/all-books',async (req, res)=>{
+  const result =await bookCollection.find().toArray()
+  res.send(result)
+})
 
 
 app.get('/', (req, res) => {
