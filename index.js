@@ -12,7 +12,7 @@ app.use(express.json())
 
 // connect mongodb
 
-import { MongoClient } from 'mongodb';
+import { MongoClient, ObjectId } from 'mongodb';
 
 const client = new MongoClient(process.env.MONGODB_URL);
 
@@ -50,6 +50,15 @@ app.post('/add-book' , async (req, res)=>{
 // allbook data getting 
 app.get('/all-books',async (req, res)=>{
   const result =await bookCollection.find().toArray()
+  res.send(result)
+})
+
+
+// details page api making 
+app.get('/card/:id' , async(req , res)=>{
+  const {id} = req.params
+  const result = await bookCollection.findOne({_id: new ObjectId(id)})
+
   res.send(result)
 })
 
