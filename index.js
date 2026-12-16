@@ -55,7 +55,7 @@ app.get('/all-books',async (req, res)=>{
 
 
 // details page api making 
-app.get('/card/:id' , async(req , res)=>{
+app.get('/all-books/:id' , async(req , res)=>{
   const {id} = req.params
   const result = await bookCollection.findOne({_id: new ObjectId(id)})
 
