@@ -72,6 +72,13 @@ app.get('/my-books/:email' ,async (req , res)=>{
   
 })
 
+// delete button 
+app.delete('/my-books/:id' , async (req , res)=>{
+  const {id}=req.params
+  const result =await bookCollection.deleteOne({_id:new ObjectId(id)})
+  res.send(result)
+})
+
 
 app.get('/', (req, res) => {
   res.send('server is running....')
