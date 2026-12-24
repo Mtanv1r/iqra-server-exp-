@@ -32,6 +32,7 @@ export async function connectToMongoDB() {
  const mongoClient = await connectToMongoDB()
  const db= mongoClient.db("iqra")
  const bookCollection=db.collection("bookData")
+ const borrowCollection=db.collection("borrowed")
 
 
 
@@ -41,9 +42,16 @@ app.post('/add-book' , async (req, res)=>{
 
   const data=req.body
   const result=await bookCollection.insertOne(data)
-
-
   console.log(result)
+  res.send(result)
+})
+
+
+// borrowed books sending in backend
+
+app.post('/borrow' , async (req , res)=>{
+  const data = req.body
+  const result = await borrowCollection.insertOne(data)
   res.send(result)
 })
 
