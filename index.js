@@ -47,13 +47,33 @@ app.post('/add-book' , async (req, res)=>{
 })
 
 
-// borrowed books sending in backend
+// borrowed books sending in backen
+
+
+
 
 app.post('/borrow' , async (req , res)=>{
   const data = req.body
   const result = await borrowCollection.insertOne(data)
   res.send(result)
 })
+
+
+// data getting of borrowed book
+app.get('/my-borrow/:email' , async (req, res)=>{
+const {email}= req.params
+const result = await borrowCollection.find({userEmail:email}).toArray()
+res.send(result)
+})
+
+
+// app.get('/my-books/:email' ,async (req , res)=>{
+
+//   const {email} = req.params
+//   const result= await bookCollection.find({userEmail:email}).toArray()
+//   res.send(result)
+  
+// })
 
 // allbook data getting 
 app.get('/all-books',async (req, res)=>{
