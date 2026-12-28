@@ -62,18 +62,11 @@ app.post('/borrow' , async (req , res)=>{
 // data getting of borrowed book
 app.get('/my-borrow/:email' , async (req, res)=>{
 const {email}= req.params
-const result = await borrowCollection.find({userEmail:email}).toArray()
+const result = await borrowCollection.find({email:email}).toArray()
 res.send(result)
 })
 
 
-// app.get('/my-books/:email' ,async (req , res)=>{
-
-//   const {email} = req.params
-//   const result= await bookCollection.find({userEmail:email}).toArray()
-//   res.send(result)
-  
-// })
 
 // allbook data getting 
 app.get('/all-books',async (req, res)=>{
